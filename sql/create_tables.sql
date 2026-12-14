@@ -68,3 +68,18 @@ CREATE TABLE zones (
 
     CONSTRAINT uq_zones_nom UNIQUE (nom)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- Distance connue à l'avance pour chaque couple (dépôt de départ, zone)
+-- distance_km = distance totale de la tournée (aller vers la zone + retour)
+-- -----------------------------------------------------------------------------
+CREATE TABLE distances (
+    depot_id    INT          NOT NULL,
+    zone_id     INT          NOT NULL,
+    distance_km DECIMAL(6,2) NOT NULL,
+
+    PRIMARY KEY (depot_id, zone_id),
+    CONSTRAINT chk_distances_km CHECK (distance_km > 0),
+    CONSTRAINT fk_distances_depot FOREIGN KEY (depot_id) REFERENCES depots (id),
+    CONSTRAINT fk_distances_zone  FOREIGN KEY (zone_id)  REFERENCES zones (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
