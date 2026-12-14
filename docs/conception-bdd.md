@@ -23,3 +23,31 @@ TP Préparation Examen – Décembre 2026 · Coopérative de livraison à moto, 
 | RG10 | Le versement journalier d'un livreur est le total des recettes de sa moto pour la journée. Salaire = 25 % du versement s'il est ≥ au versement minimum, sinon 8 %. |
 | RG11 | Les paramètres de salaire (minimum, pourcentages) sont historisés par date d'application : une modification ne change pas les salaires déjà calculés.              |
 | RG12 | On suppose qu'une moto a un seul livreur par jour (nécessaire au calcul du salaire journalier).                                                                    |
+
+## MCD (Modèle conceptuel de données)
+
+### Entités
+
+| Entité              | Attributs                                                                 |
+| ------------------- | ------------------------------------------------------------------------- |
+| `MOTO`              | id, immatriculation, marque, modèle                                       |
+| `LIVREUR`           | id, nom, prénom, téléphone                                                |
+| `DEPOT`             | id, nom, adresse                                                          |
+| `ZONE`              | id, nom                                                                   |
+| `TOURNEE`           | id, début, fin, recette, carburant                                        |
+| `PANNE`             | id, début, fin, motif                                                     |
+| `PARAMETRE_SALAIRE` | id, date d'application, versement minimum, taux supérieur, taux inférieur |
+
+### Associations
+
+| Association | Entités liées     | Cardinalités  | Attributs   |
+| ----------- | ----------------- | ------------- | ----------- |
+| `DISTANCE`  | DEPOT – ZONE      | (0,n) – (0,n) | distance_km |
+| `REALISE`   | LIVREUR – TOURNEE | (0,n) – (1,1) |             |
+| `UTILISE`   | MOTO – TOURNEE    | (0,n) – (1,1) |             |
+| `PART_DE`   | DEPOT – TOURNEE   | (0,n) – (1,1) |             |
+| `VA_VERS`   | ZONE – TOURNEE    | (0,n) – (1,1) |             |
+| `SUBIT`     | MOTO – PANNE      | (0,n) – (1,1) |             |
+
+Lecture : un livreur réalise 0 ou plusieurs tournées ; une tournée est réalisée par 1 et 1 seul livreur.
+
