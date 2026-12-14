@@ -22,14 +22,12 @@ return [
         'timezone' => 'UTC',
     ],
     'database' => [
-        // sqlite (default — works after create-project with no MySQL)
-        // or mysql. Empty string disables DB registration and post/demo routes.
-        'driver' => 'sqlite',
-        'host' => 'localhost',
-        'dbname' => '',
-        'user' => '',
+        // MySQL is the project database. Set real credentials in .env.
+        'driver' => 'mysql',
+        'host' => '127.0.0.1',
+        'dbname' => 'moto',
+        'user' => 'root',
         'password' => '',
-        'file_path' => __DIR__ . '/../../database.sqlite',
         'charset' => 'utf8mb4',
     ],
     'session' => [
