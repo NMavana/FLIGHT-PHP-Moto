@@ -130,3 +130,28 @@ CREATE TABLE pannes (
 
     INDEX idx_pannes_moto_dates (moto_id, debut, fin)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- Paramètres du salaire des livreurs (historisés)
+--   - versement_minimum : seuil du versement journalier par moto
+--   - taux_superieur   : ex. 0.2500 = 25 % si versement >= minimum
+--   - taux_inferieur   : ex. 0.0800 =  8 % si versement <  minimum
+--   - date_application : date à partir de laquelle ces paramètres s'appliquent
+--
+-- L'historique garantit que les anciens salaires restent corrects après une
+-- modification des pourcentages.
+-- -----------------------------------------------------------------------------
+CREATE TABLE parametres_salaire (
+    id                 INT AUTO_INCREMENT PRIMARY KEY,
+    date_application   DATE          NOT NULL,
+    versement_minimum  DECIMAL(12,2) NOT NULL,
+    taux_superieur     DECIMAL(5,4)  NOT NULL DEFAULT 0.2500,
+    taux_inferieur     DECIMAL(5,4)  NOT NULL DEFAULT 0.0800,
+
+    CONSTRAINT uq_parametres_salaire_date UNIQUE (date_application),
+    CONSTRAINT chk_parametres_salaire_min  CHECK (versement_minimum >= 0),
+    CONSTRAINT chk_parametres_salaire_taux CHECK (
+        taux_superieur BETWEEN 0 AND 1
+        AND taux_inferieur BETWEEN 0 AND 1
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
