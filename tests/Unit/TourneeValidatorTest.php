@@ -25,6 +25,21 @@ class TourneeValidatorTest extends TestCase
         $this->assertContains('La date et l\'heure de fin sont obligatoires.', $errors);
     }
 
+    public function testRecetteDoitEtreUnMontantPositif(): void
+    {
+        $validator = new TourneeValidator();
+
+        $this->assertContains(
+            'La recette doit être un montant positif ou nul.',
+            $validator->validate($this->validData(['recette' => 'abc']))
+        );
+        $this->assertContains(
+            'La recette doit être un montant positif ou nul.',
+            $validator->validate($this->validData(['recette' => '-5']))
+        );
+        $this->assertSame([], $validator->validate($this->validData(['recette' => '0'])));
+    }
+
     public function testDonneesValidesSansErreur(): void
     {
         $validator = new TourneeValidator();
@@ -41,6 +56,7 @@ class TourneeValidatorTest extends TestCase
         return array_merge([
             'debut' => '2026-12-14T08:00',
             'fin' => '2026-12-14T12:00',
+            'recette' => '50000',
             'moto_id' => '1',
             'livreur_id' => '1',
             'depot_id' => '1',

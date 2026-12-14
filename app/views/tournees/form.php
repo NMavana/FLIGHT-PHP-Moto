@@ -37,6 +37,11 @@ $e = static function ($value): string {
                 <label for="fin">Date et heure de fin</label>
                 <input type="datetime-local" id="fin" name="fin" value="<?= $e($old['fin'] ?? '') ?>" required>
             </div>
+
+            <div class="field">
+                <label for="recette">Montant de la recette (frais encaissés)</label>
+                <input type="number" id="recette" name="recette" step="0.01" min="0" value="<?= $e($old['recette'] ?? '') ?>" required>
+            </div>
         </div>
 
         <div class="grid-2">
