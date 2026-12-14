@@ -73,7 +73,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | --- | ----------------------------------------------------------------------------- | --- | ------- | -------- |
 | [x] | Script `insert_data.sql` créé                                                 | Mavana | Fait |          |
 | [x] | Au moins 4 motos et 4 livreurs                                                | Diary  | Fait |          |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         |     | À faire |          |
+| [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         | Mavana | Fait |          |
 | [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      |     | À faire |          |
 | [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |     | À faire |          |
 | [ ] | Pannes insérées, dont une qui chevauche deux mois                             |     | À faire |          |
