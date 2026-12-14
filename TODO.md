@@ -95,7 +95,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | 1. Liste par jour des motos et du livreur correspondant                    | Mavana | Fait |          |
 | [x] | 1.a Colonne « kilomètres effectués »                                       | Mavana | Fait |          |
 | [x] | 1.b Colonne « montant recette »                                            | Diary  | Fait |          |
-| [ ] | 1.c Colonne « montant carburant »                                          |     | À faire |          |
+| [x] | 1.c Colonne « montant carburant »                                          | Diary  | Fait |          |
 | [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |     | À faire |          |
 | [ ] | 3. Total du montant bénéfice par jour                                      |     | À faire |          |
 | [ ] | 4. Tournées les plus rentables par jour                                    |     | À faire |          |
