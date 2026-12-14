@@ -113,3 +113,20 @@ CREATE TABLE tournees (
     INDEX idx_tournees_moto_debut (moto_id, debut),
     INDEX idx_tournees_livreur_debut (livreur_id, debut)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- Pannes de moto
+--   fin NULL = panne encore en cours
+-- -----------------------------------------------------------------------------
+CREATE TABLE pannes (
+    id      INT AUTO_INCREMENT PRIMARY KEY,
+    moto_id INT          NOT NULL,
+    debut   DATETIME     NOT NULL,
+    fin     DATETIME     NULL,
+    motif   VARCHAR(255) NULL,
+
+    CONSTRAINT chk_pannes_dates CHECK (fin IS NULL OR fin > debut),
+    CONSTRAINT fk_pannes_moto FOREIGN KEY (moto_id) REFERENCES motos (id),
+
+    INDEX idx_pannes_moto_dates (moto_id, debut, fin)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
