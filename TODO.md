@@ -97,7 +97,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | 1.b Colonne « montant recette »                                            | Diary  | Fait |          |
 | [x] | 1.c Colonne « montant carburant »                                          | Diary  | Fait |          |
 | [x] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Mavana | Fait |          |
-| [ ] | 3. Total du montant bénéfice par jour                                      |     | À faire |          |
+| [x] | 3. Total du montant bénéfice par jour                                      | Diary  | Fait |          |
 | [ ] | 4. Tournées les plus rentables par jour                                    |     | À faire |          |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
