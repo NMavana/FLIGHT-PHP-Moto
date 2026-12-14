@@ -33,7 +33,7 @@
 | 1. Conception de la base               | 8/ 8                                |
 | 2. Jeu de données de test              | 6/ 6                                |
 | 3. Saisie des tournées                 | 5/ 5                                |
-| 4. Requêtes : bénéfices et rentabilité | / 6                                 |
+| 4. Requêtes : bénéfices et rentabilité | 7/ 7                                |
 | 5. Pannes et disponibilité             | / 5                                 |
 | 6. Salaire des livreurs                | / 7                                 |
 | 7. Application web (Flight MVC)        | / 7                                 |
@@ -98,7 +98,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | 1.c Colonne « montant carburant »                                          | Diary  | Fait |          |
 | [x] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | Mavana | Fait |          |
 | [x] | 3. Total du montant bénéfice par jour                                      | Diary  | Fait |          |
-| [ ] | 4. Tournées les plus rentables par jour                                    |     | À faire |          |
+| [x] | 4. Tournées les plus rentables par jour                                    | Mavana | Fait |          |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
