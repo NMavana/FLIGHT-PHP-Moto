@@ -31,7 +31,7 @@
 | -------------------------------------- | ----------------------------------- |
 | 0. Préparation                         | 6/ 6                                |
 | 1. Conception de la base               | 8/ 8                                |
-| 2. Jeu de données de test              | / 6                                 |
+| 2. Jeu de données de test              | 6/ 6                                |
 | 3. Saisie des tournées                 | / 5                                 |
 | 4. Requêtes : bénéfices et rentabilité | / 6                                 |
 | 5. Pannes et disponibilité             | / 5                                 |
@@ -76,7 +76,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         | Mavana | Fait |          |
 | [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Diary  | Fait |          |
 | [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Diary  | Fait |          |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois                             |     | À faire |          |
+| [x] | Pannes insérées, dont une qui chevauche deux mois                             | Mavana | Fait |          |
 
 ## 3. Saisie des tournées
 
