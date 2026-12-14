@@ -40,6 +40,21 @@ class TourneeValidatorTest extends TestCase
         $this->assertSame([], $validator->validate($this->validData(['recette' => '0'])));
     }
 
+    public function testCarburantDoitEtreUnMontantPositif(): void
+    {
+        $validator = new TourneeValidator();
+
+        $this->assertContains(
+            'Le carburant doit être un montant positif ou nul.',
+            $validator->validate($this->validData(['carburant' => 'abc']))
+        );
+        $this->assertContains(
+            'Le carburant doit être un montant positif ou nul.',
+            $validator->validate($this->validData(['carburant' => '-1']))
+        );
+        $this->assertSame([], $validator->validate($this->validData(['carburant' => '0'])));
+    }
+
     public function testDonneesValidesSansErreur(): void
     {
         $validator = new TourneeValidator();
@@ -57,6 +72,7 @@ class TourneeValidatorTest extends TestCase
             'debut' => '2026-12-14T08:00',
             'fin' => '2026-12-14T12:00',
             'recette' => '50000',
+            'carburant' => '10000',
             'moto_id' => '1',
             'livreur_id' => '1',
             'depot_id' => '1',

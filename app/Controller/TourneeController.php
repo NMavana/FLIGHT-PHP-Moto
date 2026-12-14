@@ -66,6 +66,7 @@ class TourneeController
             'debut' => trim((string) ($data['debut'] ?? '')),
             'fin' => trim((string) ($data['fin'] ?? '')),
             'recette' => trim((string) ($data['recette'] ?? '')),
+            'carburant' => trim((string) ($data['carburant'] ?? '')),
             'moto_id' => (string) ($data['moto_id'] ?? ''),
             'livreur_id' => (string) ($data['livreur_id'] ?? ''),
             'depot_id' => (string) ($data['depot_id'] ?? ''),

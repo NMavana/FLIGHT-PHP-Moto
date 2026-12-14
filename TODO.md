@@ -85,7 +85,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | Formulaire de saisie : date et heure de début                                                       | Diary  | Fait |          |
 | [x] | Formulaire de saisie : date et heure de fin                                                         | Diary  | Fait |          |
 | [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                         | Mavana | Fait |          |
-| [ ] | Formulaire de saisie : montant du carburant                                                         |     | À faire |          |
+| [x] | Formulaire de saisie : montant du carburant                                                         | Mavana | Fait |          |
 | [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |     | À faire |          |
 
 ## 4. Requêtes : bénéfices et rentabilité
