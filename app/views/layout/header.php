@@ -25,6 +25,7 @@ $title = isset($title) ? (string) $title : 'Application';
         <a class="brand" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>">Livraison Moto</a>
         <nav>
             <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>">Accueil</a>
+            <a href="<?= htmlspecialchars($base_url . 'tournees', ENT_QUOTES, 'UTF-8') ?>">Tournées</a>
         </nav>
     </header>
     <main class="container">

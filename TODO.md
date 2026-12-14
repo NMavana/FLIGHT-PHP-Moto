@@ -82,7 +82,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔   | Tâche                                                                                               | Qui | Statut  | Remarque |
 | --- | --------------------------------------------------------------------------------------------------- | --- | ------- | -------- |
-| [ ] | Formulaire de saisie : date et heure de début                                                       |     | À faire |          |
+| [x] | Formulaire de saisie : date et heure de début                                                       | Diary  | Fait |          |
 | [ ] | Formulaire de saisie : date et heure de fin                                                         |     | À faire |          |
 | [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés)                         |     | À faire |          |
 | [ ] | Formulaire de saisie : montant du carburant                                                         |     | À faire |          |
