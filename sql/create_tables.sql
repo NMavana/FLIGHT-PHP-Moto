@@ -83,3 +83,33 @@ CREATE TABLE distances (
     CONSTRAINT fk_distances_depot FOREIGN KEY (depot_id) REFERENCES depots (id),
     CONSTRAINT fk_distances_zone  FOREIGN KEY (zone_id)  REFERENCES zones (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- Tournées
+--   - un livreur peut changer de moto d'un jour à l'autre, jamais en cours de
+--     tournée (contrôle applicatif / règle métier) ;
+--   - la fin doit être postérieure au début (CHECK) ;
+--   - le couple (dépôt, zone) doit exister dans distances (FK composite).
+-- -----------------------------------------------------------------------------
+CREATE TABLE tournees (
+    id        INT AUTO_INCREMENT PRIMARY KEY,
+    debut     DATETIME     NOT NULL,
+    fin       DATETIME     NOT NULL,
+    recette   DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    carburant DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    moto_id   INT          NOT NULL,
+    livreur_id INT         NOT NULL,
+    depot_id  INT          NOT NULL,
+    zone_id   INT          NOT NULL,
+
+    CONSTRAINT chk_tournees_dates    CHECK (fin > debut),
+    CONSTRAINT chk_tournees_montants CHECK (recette >= 0 AND carburant >= 0),
+    CONSTRAINT fk_tournees_moto     FOREIGN KEY (moto_id)    REFERENCES motos (id),
+    CONSTRAINT fk_tournees_livreur  FOREIGN KEY (livreur_id) REFERENCES livreurs (id),
+    CONSTRAINT fk_tournees_distance FOREIGN KEY (depot_id, zone_id)
+        REFERENCES distances (depot_id, zone_id),
+
+    INDEX idx_tournees_debut (debut),
+    INDEX idx_tournees_moto_debut (moto_id, debut),
+    INDEX idx_tournees_livreur_debut (livreur_id, debut)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
