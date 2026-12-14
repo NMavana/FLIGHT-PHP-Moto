@@ -92,7 +92,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔   | Tâche                                                                      | Qui | Statut  | Remarque |
 | --- | -------------------------------------------------------------------------- | --- | ------- | -------- |
-| [ ] | 1. Liste par jour des motos et du livreur correspondant                    |     | À faire |          |
+| [x] | 1. Liste par jour des motos et du livreur correspondant                    | Mavana | Fait |          |
 | [ ] | 1.a Colonne « kilomètres effectués »                                       |     | À faire |          |
 | [ ] | 1.b Colonne « montant recette »                                            |     | À faire |          |
 | [ ] | 1.c Colonne « montant carburant »                                          |     | À faire |          |
