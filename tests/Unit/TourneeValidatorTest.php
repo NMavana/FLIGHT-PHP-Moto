@@ -17,6 +17,14 @@ class TourneeValidatorTest extends TestCase
         $this->assertContains('La date et l\'heure de début sont obligatoires.', $errors);
     }
 
+    public function testFinObligatoire(): void
+    {
+        $validator = new TourneeValidator();
+        $errors = $validator->validate($this->validData(['fin' => '']));
+
+        $this->assertContains('La date et l\'heure de fin sont obligatoires.', $errors);
+    }
+
     public function testDonneesValidesSansErreur(): void
     {
         $validator = new TourneeValidator();
@@ -32,6 +40,7 @@ class TourneeValidatorTest extends TestCase
     {
         return array_merge([
             'debut' => '2026-12-14T08:00',
+            'fin' => '2026-12-14T12:00',
             'moto_id' => '1',
             'livreur_id' => '1',
             'depot_id' => '1',

@@ -64,6 +64,7 @@ class TourneeController
 
         return [
             'debut' => trim((string) ($data['debut'] ?? '')),
+            'fin' => trim((string) ($data['fin'] ?? '')),
             'moto_id' => (string) ($data['moto_id'] ?? ''),
             'livreur_id' => (string) ($data['livreur_id'] ?? ''),
             'depot_id' => (string) ($data['depot_id'] ?? ''),

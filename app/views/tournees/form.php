@@ -32,6 +32,11 @@ $e = static function ($value): string {
                 <label for="debut">Date et heure de début</label>
                 <input type="datetime-local" id="debut" name="debut" value="<?= $e($old['debut'] ?? '') ?>" required>
             </div>
+
+            <div class="field">
+                <label for="fin">Date et heure de fin</label>
+                <input type="datetime-local" id="fin" name="fin" value="<?= $e($old['fin'] ?? '') ?>" required>
+            </div>
         </div>
 
         <div class="grid-2">

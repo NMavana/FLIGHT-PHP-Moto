@@ -18,6 +18,7 @@ final class TourneeValidator
         $errors = [];
 
         $debut = trim((string) ($data['debut'] ?? ''));
+        $fin = trim((string) ($data['fin'] ?? ''));
         $motoId = (int) ($data['moto_id'] ?? 0);
         $livreurId = (int) ($data['livreur_id'] ?? 0);
         $depotId = (int) ($data['depot_id'] ?? 0);
@@ -25,6 +26,9 @@ final class TourneeValidator
 
         if ($debut === '') {
             $errors[] = 'La date et l\'heure de début sont obligatoires.';
+        }
+        if ($fin === '') {
+            $errors[] = 'La date et l\'heure de fin sont obligatoires.';
         }
         if ($motoId <= 0) {
             $errors[] = 'La moto est obligatoire.';
