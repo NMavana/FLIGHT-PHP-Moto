@@ -51,3 +51,45 @@ TP Préparation Examen – Décembre 2026 · Coopérative de livraison à moto, 
 
 Lecture : un livreur réalise 0 ou plusieurs tournées ; une tournée est réalisée par 1 et 1 seul livreur.
 
+## MLD (Modèle logique de données)
+
+`PK` = clé primaire, `FK` = clé étrangère, `UQ` = unicité.
+
+```
+motos (id PK, immatriculation UQ, marque, modele)
+
+livreurs (id PK, nom, prenom, telephone)
+
+depots (id PK, nom UQ, adresse)
+
+zones (id PK, nom UQ)
+
+distances (depot_id PK/FK -> depots, zone_id PK/FK -> zones, distance_km)
+
+tournees (id PK, debut, fin, recette, carburant,
+          moto_id FK -> motos, livreur_id FK -> livreurs,
+          depot_id, zone_id, FK (depot_id, zone_id) -> distances)
+
+pannes (id PK, moto_id FK -> motos, debut, fin NULL, motif)
+
+parametres_salaire (id PK, date_application UQ, versement_minimum,
+                    taux_superieur, taux_inferieur)
+```
+
+```mermaid
+erDiagram
+    MOTOS ||--o{ TOURNEES : utilise
+    LIVREURS ||--o{ TOURNEES : realise
+    DEPOTS ||--o{ TOURNEES : part_de
+    ZONES ||--o{ TOURNEES : va_vers
+    DEPOTS ||--o{ DISTANCES : origine
+    ZONES ||--o{ DISTANCES : destination
+    MOTOS ||--o{ PANNES : subit
+```
+
+### Correspondance MCD → MLD
+
+- Chaque **entité** devient une table ; son identifiant devient la clé primaire.
+- Une **association (1,n) – (1,1)** devient une clé étrangère dans la table du côté (1,1).
+- L'**association n,n DISTANCE**, porteuse de `distance_km`, devient une table de jointure de clé primaire `(depot_id, zone_id)`.
+- Les règles non exprimables en SQL (RG3, RG9, RG12) sont contrôlées par l'application.
