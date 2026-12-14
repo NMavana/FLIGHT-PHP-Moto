@@ -8,20 +8,21 @@ use App\Utils\Config;
 use flight\Engine;
 
 /**
- * Welcome page controller — canonical controller example for the skeleton.
+ * Page d'accueil.
  *
- * No Flight:: facade. No $_ENV. Inject what you need.
+ * Contrôleur canonique du squelette : pas de façade Flight::, pas de $_ENV,
+ * uniquement des dépendances injectées.
  */
 class HomeController
 {
-    /** @var Engine<object> */
+    /** @var Engine */
     private $app;
 
     /** @var Config */
     private $config;
 
     /**
-     * @param Engine<object> $app
+     * @param Engine $app
      */
     public function __construct(Engine $app, Config $config)
     {
@@ -31,8 +32,7 @@ class HomeController
 
     public function index(): void
     {
-        $this->app->render('welcome', [
-            'message' => 'You are gonna do great things!',
+        $this->app->render('home/index', [
             'env' => $this->config->env(),
             'debug' => $this->config->isDebug(),
         ]);
