@@ -6,6 +6,7 @@
  * @var array<string,mixed> $options
  * @var array<string,mixed> $old
  * @var array<int,string>   $errors
+ * @var bool                $success
  */
 
 $title = 'Saisie d\'une tournée';
@@ -17,6 +18,10 @@ $e = static function ($value): string {
 ?>
 <section class="card">
     <h1>Saisie d'une tournée</h1>
+
+    <?php if ($success): ?>
+        <p class="success">Tournée enregistrée.</p>
+    <?php endif; ?>
 
     <?php if ($errors !== []): ?>
         <ul class="errors">

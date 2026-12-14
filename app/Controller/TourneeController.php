@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Model\Tournee;
+use App\Utils\Config;
 use App\Utils\TourneeValidator;
 use flight\database\SimplePdo;
 use flight\Engine;
@@ -19,19 +21,25 @@ class TourneeController
     /** @var SimplePdo */
     private $db;
 
+    /** @var Config */
+    private $config;
+
     /** @var TourneeValidator */
     private $validator;
 
-    public function __construct(Engine $app, SimplePdo $db, TourneeValidator $validator)
+    public function __construct(Engine $app, SimplePdo $db, Config $config, TourneeValidator $validator)
     {
         $this->app = $app;
         $this->db = $db;
+        $this->config = $config;
         $this->validator = $validator;
     }
 
     public function index(): void
     {
-        $this->renderForm([], []);
+        $query = $this->app->request()->query->getData();
+
+        $this->renderForm([], [], isset($query['ok']));
     }
 
     public function store(): void
@@ -39,19 +47,36 @@ class TourneeController
         $data = $this->requestData();
         $errors = $this->validator->validate($data);
 
-        $this->renderForm($data, $errors);
+        if ($errors === []) {
+            $tournee = new Tournee($this->db);
+            $tournee->debut = $this->toSqlDate((string) $data['debut']);
+            $tournee->fin = $this->toSqlDate((string) $data['fin']);
+            $tournee->recette = (float) $data['recette'];
+            $tournee->carburant = (float) $data['carburant'];
+            $tournee->moto_id = (int) $data['moto_id'];
+            $tournee->livreur_id = (int) $data['livreur_id'];
+            $tournee->depot_id = (int) $data['depot_id'];
+            $tournee->zone_id = (int) $data['zone_id'];
+            $tournee->insert();
+
+            $this->app->redirect($this->config->baseUrl() . 'tournees?ok=1');
+            return;
+        }
+
+        $this->renderForm($data, $errors, false);
     }
 
     /**
      * @param array<string,mixed> $old
      * @param array<int,string>    $errors
      */
-    private function renderForm(array $old, array $errors): void
+    private function renderForm(array $old, array $errors, bool $success): void
     {
         $this->app->render('tournees/form', [
             'options' => $this->options(),
             'old' => $old,
             'errors' => $errors,
+            'success' => $success,
         ]);
     }
 
@@ -87,5 +112,12 @@ class TourneeController
             'depots' => $this->db->fetchAll('SELECT id, nom FROM depots ORDER BY nom'),
             'zones' => $this->db->fetchAll('SELECT id, nom FROM zones ORDER BY nom'),
         ];
+    }
+
+    private function toSqlDate(string $value): string
+    {
+        $timestamp = strtotime($value);
+
+        return $timestamp === false ? $value : date('Y-m-d H:i:s', $timestamp);
     }
 }
